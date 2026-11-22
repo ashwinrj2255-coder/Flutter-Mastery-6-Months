@@ -559,3 +559,12 @@ what does hwere do?
 
 ### 2026-11-22 14:11
 chunk 1
+
+### 2026-11-22 14:30
+/where
+
+### 2026-11-22 14:32
+who told you to mark chunk 1 as taught mark only something as tought when i say so only,unless on any other scenarios dont mark it as taught , add a command to mark somwthing as taught so i coukd just use that command here
+
+### 2026-11-22 14:33
+okay so make that chunk one as untaught so i can open a new session do /where and can learn it right away

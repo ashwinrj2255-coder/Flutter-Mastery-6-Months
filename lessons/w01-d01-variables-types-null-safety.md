@@ -1,7 +1,7 @@
 # Week 1, Day 1: Variables, types, null safety
 
-Date taught: 2026-11-22
-Status: taught, exercises not yet submitted
+Date written: 2026-11-22
+Status: NOT taught yet (reset by student 2026-11-22). Use `/taught` to mark. Exercises not submitted.
 
 ## Setup
 Run `dart create day1`, then `cd day1`. Write code in `bin/day1.dart`. Run with `dart run`.

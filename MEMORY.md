@@ -4,7 +4,7 @@ Read this at the start of every session. Update at the end. Keep in sync with th
 
 ## Current position
 - Start date: 2026-11-22
-- Month / Week: Month 1, Week 1, Day 1 (Dart basics): lesson taught, exercises pending
+- Month / Week: Month 1, Week 1, Day 1 (Dart basics): Chunk 1 NOT taught yet (reset by student 2026-11-22). Nothing is marked taught. Only `/taught` or the student's words mark it.
 - Overall completion: 0%
 - Last session date: 2026-11-22
 
@@ -26,11 +26,11 @@ Read this at the start of every session. Update at the end. Keep in sync with th
 - End every teaching chunk with one line: "Any doubt? Open a new terminal and type /qa."
 
 ## Next task
-1. Teach Day 1 live in chat. Chunk 1 (variables and types) is taught; the student has not answered the check question yet. Next chunk: `final` vs `const`, then null safety (`?`, `??`, `?.`, `!`, `late`).
+1. Teach Day 1 live in chat, starting from Chunk 1 (variables and types), as if never taught. Then `final` vs `const`, then null safety (`?`, `??`, `?.`, `!`, `late`). Ask the student after each chunk; mark taught only via `/taught`.
 2. Only after the student says they understood: exercises in `lessons/w01-d01-variables-types-null-safety.md`, interview questions, review with `code-reviewer`.
 3. Then Day 2: operators and control flow.
 
 ## Session log
 | Date | Topics covered | Result / notes |
 |------|----------------|----------------|
-| 2026-11-22 | Plan created, level assessed, Day 1 lesson taught, tracking system built | Exercises pending |
+| 2026-11-22 | Plan created, level assessed, Day 1 lesson written, NOT taught yet, tracking system built | Exercises pending |
