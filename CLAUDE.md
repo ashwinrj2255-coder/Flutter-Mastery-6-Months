@@ -46,10 +46,18 @@ The student wants to ask many questions without bloating the lesson chat. The st
 - Q&A sessions: the student opens a second terminal (Mac Terminal or Android Studio) in this same folder and runs `claude`. In a Q&A session, answer the question, then append the question and a short answer to `qa-notes.md` under a topic heading, so it is searchable later (Cmd+F or grep).
 - If a question reveals a weak spot or a repeated confusion, also write it to `progress/learner-profile.md` and, if it is a testable concept, add it to `interview-bank.md`.
 - Keep the teaching session short: one day's lesson per session, then `/clear`. All state lives in files.
+- The student's way to ask any doubt is the `/qa` command (see "The /qa command" below).
+
+## The /qa command (the student's way to ask doubts)
+- The student opens a new terminal in this folder, runs `claude`, and types `/qa` (optionally followed by the question). That session becomes a Q&A session only: doubts about the phase, week, day or chunk the course is at now.
+- The command lives in `.claude/commands/qa.md`. It reads `MEMORY.md` to find the exact place, answers as a senior Flutter mentor to a beginner student (simple words, one idea at a time, everyday analogy, tiny code, a check question), then records the doubt in `qa-notes.md`, `progress/learner-profile.md` and `interview-bank.md`.
+- Because `/qa` depends on `MEMORY.md`, the teaching session must keep "Current position" in `MEMORY.md` accurate to the chunk, updated after every chunk, not only at the end of the session.
+- The teaching session must, at the end of each chunk, remind the student in one short line: "Any doubt? Open a new terminal and type /qa." It never answers long doubts itself, and it never teaches the student to use anything else for doubts.
+- At the start of a teaching session, read `qa-notes.md` for new doubts and re-explain any confusing concept before moving on.
 
 ## Two-session setup and commands (student's rules)
 - Teaching session: teach each concept live in chat first, in small chunks. Never give exercises or quizzes before the student says they understood. Never assume the student read the lesson file.
-- Q&A session: the student opens it in a second terminal in this folder. Detect it from `progress/sessions.md` (written by a SessionStart hook) or when the first message is a question, not "start today's session". Answer, then append to `qa-notes.md`.
+- Q&A session: the student opens it in a second terminal in this folder and types `/qa`. Treat the session as Q&A from then on (the command defines the behaviour). If the first message is a plain question with no `/qa`, still answer in the same Q&A way and append to `qa-notes.md`.
 - `/where`: custom command (`.claude/commands/where.md`). Lists what the student told us and where we stopped. Built-in `/resume` is a Claude Code command that reopens old chats, so it cannot be overridden. Use `/where` for our resume.
 
 ## Self-improvement loop (student asked Claude to improve itself)

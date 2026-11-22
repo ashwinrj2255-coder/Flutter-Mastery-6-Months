@@ -21,7 +21,9 @@ Read this at the start of every session. Update at the end. Keep in sync with th
 
 ## Session roles
 - Teaching session: teach concepts live in small chunks FIRST, student asks questions only in the Q&A session, exercises only after student says ready.
-- Q&A session (second terminal, same folder): answer, then append to `qa-notes.md`. Teaching session must read `qa-notes.md` at start to see new confusions.
+- Q&A session (second terminal, same folder): the student types `/qa` first. Command file: `.claude/commands/qa.md`. It answers doubts about the current place only, as a senior mentor, then appends to `qa-notes.md`. Teaching session must read `qa-notes.md` at start to see new confusions.
+- Keep "Current position" above accurate to the chunk (update after every chunk): `/qa` reads it to know where the student is.
+- End every teaching chunk with one line: "Any doubt? Open a new terminal and type /qa."
 
 ## Next task
 1. Teach Day 1 live in chat. Chunk 1 (variables and types) is taught; the student has not answered the check question yet. Next chunk: `final` vs `const`, then null safety (`?`, `??`, `?.`, `!`, `late`).
