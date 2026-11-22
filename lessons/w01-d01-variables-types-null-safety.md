@@ -1,7 +1,7 @@
 # Week 1, Day 1: Variables, types, null safety
 
 Date written: 2026-11-22
-Status: NOT taught yet (reset by student 2026-11-22). Use `/taught` to mark. Exercises not submitted.
+Status: all 4 chunks taught live 2026-11-22, student said "understood". Exercises given 2026-11-22 (exercise 4 replaced: operators `/`, `~/`, `%` belong to Day 2, not yet taught). All 5 submitted and reviewed, complete 2026-11-23 (about 10 review rounds; common slips: `??` vs ternary, missing `()`, skipping non-blocking feedback).
 
 ## Setup
 Run `dart create day1`, then `cd day1`. Write code in `bin/day1.dart`. Run with `dart run`.

@@ -4,6 +4,104 @@ Questions the student asks in Q&A sessions, with short answers, grouped by topic
 
 ## Dart basics
 
+### 2026-11-23 | Month 1, Week 1, Day 1 (`late`, second example)
+**Q:** Can you give a better `late` example with another scenario?
+**A:** Shopping app greeting after login: `late String userName;` is set in `onLoginSuccess(name)` and read in `showGreeting()`. Order matters: login first prints `Hello Ashwin`; reading before login throws `LateInitializationError`. Plain Dart, no Flutter classes needed. Benefit over `String?`: no `?` or `!` needed after the value is set.
+
+### 2026-11-23 | Month 1, Week 1, Day 1 (`late`, login example)
+**Q:** In a login screen with email and password, the two TextEditingControllers are used later, now, or always: is this the right idea?
+**A:** Yes. Two `late` controllers: declared at the top, created when the screen opens (`initState`), used while the screen is open (typing, Login button), cleaned up when it closes (`dispose`, parked for Week 4). Lifetime = as long as the screen is open, not forever.
+
+### 2026-11-23 | Month 1, Week 1, Day 1 (null safety, `late`)
+**Q:** Can you give a real mobile app scenario where `late` is useful?
+**A:** Login screen: a `TextEditingController` for the email box can only be created when the screen opens (`initState`). Declare `late TextEditingController emailController;` at the top, create it in `initState`, then use it without `?` or `!`. Also: `late final data = loadBigData();` runs only on first use (lazy init). Classes, `initState` and controllers are **parked for later**: Week 2 and Week 4.
+
+### 2026-11-22 | Month 1, Week 1, Day 1 (explicit vs implicit)
+**Q:** Are values we receive from APIs implicit?
+**A:** No. Explicit vs implicit is about how the variable is declared (type written or inferred), not where the value comes from. API values can go into either kind of variable. API data often arrives as `dynamic` (JSON); that is **parked for later**, Week 11 (REST APIs and JSON).
+
+### 2026-11-22 | Month 1, Week 1, Day 1 (variables and types)
+**Q:** What do explicit and implicit type mean?
+**A:** Explicit: you write the type (`int age = 20;`). Implicit: you leave it out and Dart infers it (`var age = 20;`, `final x = 5;`). This is type inference. In both cases the type is locked once set; only who wrote it differs.
+
+### 2026-11-22 | Month 1, Week 1, Day 1 (null safety, `late`)
+**Q:** Can you give an example of `late` crashing if read before it is set, and how Flutter uses it?
+**A:** `late String city;` promises "not null, I will set it before use". Setting then reading works. Reading first throws `LateInitializationError: Field 'city' has not been initialized` at run time. `late` and `!` are both promises to Dart; a wrong promise crashes. Flutter uses `late` for things created after the screen starts (controllers, animations): **parked for later**, Week 4 (screens) and Week 6 (animations).
+
+### 2026-11-22 | Month 1, Week 1, Day 1 (null safety, `!`)
+**Q:** When would `!` be needed? If a value is 100% not null, why is the type `String?` in the first place?
+**A:** The type describes what Dart can prove, not what the developer knows. When data comes from somewhere Dart cannot see (Map lookup, form field, server), the type must be nullable. Example: `int? age = ages['ash'];` is nullable because the key might not exist; `age! + 1` is the developer's promise. If wrong, the app crashes at run time (`ages['john']!`). Prefer `?.` and `??`; use `!` only when truly sure. Maps taught later in Week 1.
+
+### 2026-11-22 | Month 1, Week 1, Day 1 (null safety, `?.`)
+**Q:** For nullable types, do we use `?.length` to get the length?
+**A:** Yes. For a `String?` (may be null), a plain `.length` is a compile error; `?.length` calls it only if there is a value and gives `null` otherwise (result type is `int?`). For a non-nullable `String`, use a plain `.`.
+
+### 2026-11-22 | Month 1, Week 1, Day 1 (var and types)
+**Q:** If `var a = "ash";`, does `a = a + 123;` work?
+**A:** No. Dart gives an error because a `String` cannot be added to an `int`. `a = a + "123";` works (String + String, result `"ash123"`, type still `String`), and so does `a = "$a 123";`. Same rule: the value can change, the type cannot.
+
+### 2026-11-22 | Month 1, Week 1, Day 1 (var, final, const in real code)
+**Q:** In real Dart/Flutter code I mostly see `final` in classes and `const` in UI, but never `var`. Why?
+**A:** Most values are set once, so developers prefer the strictest keyword: `final` by default, `const` for fixed values, `var` only for values that really change (counters, running totals, loop variables, usually inside functions). `final` fields in classes: Week 2. Why `const` widgets help speed: **parked for later**, Week 17 (performance).
+
+### 2026-11-22 | Month 1, Week 1, Day 1 (var, final, const)
+**Q:** Can `var` also accept run-time values like `DateTime.now()`?
+**A:** Yes. `var t = DateTime.now();` works (type inferred as `DateTime`), and `t` can later get a new `DateTime`. Only `const` refuses run-time values. Difference between `var` and `final` here: `var` can be reassigned (same type), `final` cannot.
+
+### 2026-11-22 | Month 1, Week 1, Day 1 (final vs const)
+**Q:** An example showed `final name = 'Ashwin';` (a known value), but it was said a final value can be unknown until the app runs. Contradiction?
+**A:** No. "Can be unknown" means "is allowed to be", not "must be". `final` accepts both known values (`'Ashwin'`) and run-time values (`DateTime.now()`). `const` accepts only values known before the app runs. The difference is what each one accepts: final is the wide door, const the narrow door.
+
+### 2026-11-22 | Month 1, Week 1, Day 1 (final vs const)
+**Q:** If `final` cannot change, doesn't `DateTime.now()` return a new value each time? (`final now = DateTime.now();`)
+**A:** `DateTime.now()` is called once on that line and its result is stored in `now`; `final` only forbids giving `now` a second value. The clock moves on, but `now` keeps the first time (like a photo of a clock). Calling `DateTime.now()` again needs a new variable. The value is only known at run time, which is why `final` works here and `const` would not (const explained in the teaching session).
+
+### 2026-11-22 | Month 1, Week 1, Day 1 (variables, moving to final vs const)
+**Q:** What does "normal variables can change" mean? Is `var name = "ash";` changeable only to another String?
+**A:** Yes. A normal variable can get a new value later, but the type stays fixed (`name = "rahul";` works, `name = 25;` is an error). This is the contrast with `final` and `const`, whose value is set once and never reassigned. Details of `final`/`const` are taught next in the teaching session.
+
+### 2026-11-22 | Month 1, Week 1, Day 1, Chunk 1 (variables and types)
+**Q:** Does `flutter build apk --release` do the AOT process?
+**A:** Yes. It is a terminal command (not a function). It AOT-compiles Dart to native code, packages the app and assets into an `.apk`, and signs it. `flutter run` uses JIT with hot reload instead. Release flow is **parked for later**: Month 5, Week 20.
+
+### 2026-11-22 | Month 1, Week 1, Day 1, Chunk 1 (variables and types)
+**Q:** How do I answer "what are AOT and JIT, why, where, how" professionally in an interview?
+**A (model answer):** Dart has two modes. JIT compiles code in small pieces while the app runs (Dart VM), used in debug mode; it enables hot reload (changed code injected into the running app, state kept). AOT compiles the whole program to native machine code before running, used for release builds (`flutter build apk --release`); benefits: fast startup, smooth predictable performance, required on iOS devices (JIT not allowed). Trade-off: JIT = fast dev workflow, slower runtime; AOT = fast app, no hot reload. Follow-ups: debug is JIT; debug is slower than release; hot reload does not work in release (no VM compiling at runtime). Cross-stack: Android ART uses JIT + AOT; Swift is AOT only; React Native uses Hermes bytecode.
+
+### 2026-11-22 | Month 1, Week 1, Day 1, Chunk 1 (variables and types)
+**Q:** Does hot reload use interpreted mode and the full app use compile time?
+**A:** Close. Release apps use AOT (ahead-of-time) compilation: the whole program is compiled before running. Development and hot reload use JIT (just-in-time) compilation: code is compiled in small pieces when needed, and hot reload injects changed code into the running app. Dart is compiled in both; only the timing differs. Python is interpreted.
+
+### 2026-11-22 | Month 1, Week 1, Day 1, Chunk 1 (variables and types)
+**Q:** Does "compiled" mean the whole program runs at once or line by line? (Also: type inference was new to the student.)
+**A:** Compiled means the whole program is translated to machine code first, then it runs (translating a whole book first). Interpreted means translated line by line while running (Python). Dart does both: fast development mode (hot reload) and full compile for release apps. `var` is a keyword that tells Dart to infer the type; it does not itself name a type.
+
+### 2026-11-22 | Month 1, Week 1, Day 1, Chunk 1 (variables and types)
+**Q1:** Is `var` a type like `int`, or does it have another name?
+**A1:** `var` is a keyword, not a type. It asks Dart to infer the type from the first value (called type inference). The variable then gets a real type, such as `int`.
+**Q2:** What type of language is Dart?
+**A2:** Statically typed (types fixed and checked before running), null safe, object-oriented, and compiled (fast native code for release, hot reload in development). Python is dynamically typed by comparison. Cross-stack: Kotlin (`val`/`var`) and Swift (`let`/`var`) also infer types; JavaScript and Python do not check types before running.
+
+### 2026-11-22 | Month 1, Week 1, Day 1, Chunk 1 (variables and types)
+**Q:** Is `var` like Python variables, where the type can change?
+**A:** No. `var` lets Dart infer the type from the first value, then the type is locked (`var x = 10; x = "hi";` is an error). Only `dynamic` allows changing type, and it should be used rarely because it removes Dart's type safety. Student's Python comparison was right in spirit but the word was `eval` (a different thing); the idea is Python's dynamic typing.
+
+### 2026-11-22 | Month 1, Week 1, Day 1, Chunk 1 (variables and types)
+**Q:** Are the types (`int`, `String`, `double`, `bool`) classified into groups?
+**A:** Yes, by kind of data: numbers (`int`, `double`, `num`), text (`String`), yes/no (`bool`), collections (`List`, `Set`, `Map`, taught later in Week 1). Under the hood all are classes (parked: classes in Week 2). Student also confirmed: `bool` holds only `true` or `false`.
+
+### 2026-11-22 | Month 1, Week 1, Day 1, Chunk 1 (variables and types)
+**Q:** Student's own code gave an error: `bool passExam = true ?? "Passed" : "Failed";`
+**A:** Two mistakes. (1) `??` (null fallback) was mixed with the ternary `? :`, which is not valid Dart. (2) A `bool` can only hold `true` or `false`, never text. Fix: `bool passExam = true;` and a separate `String result = "Passed";`. Ternary `condition ? a : b` is **parked for later**: Week 1, Day 2 (operators).
+
+### 2026-11-22 | Month 1, Week 1, Day 1, Chunk 1 (variables and types)
+**Q:** Why is `String` capital but `int`, `double`, `bool` lowercase?
+**A:** Dart's normal rule is that type names are capitalised (`String`, `List`, `Map`, `Set`). `int`, `double`, `bool`, `num` are lowercase exceptions, kept lowercase so they feel familiar to developers from Java, C and Kotlin. Also: these are types, while `123` and `"hi"` are literals.
+
+### 2026-11-22 | Month 1, Week 1, Day 1, Chunk 1 (variables and types)
+**Q:** Can a String variable hold numbers and other symbols, like `String a = "1?>} @"`?
+**A:** Yes. A String is text, and text can hold any characters: letters, digits, spaces, symbols. Quotes tell Dart "this is text". Note: the type is `String` with a capital S (`string` is an error). `"123"` is text, `123` is an int.
+
 ## Flutter widgets and UI
 
 ## State management

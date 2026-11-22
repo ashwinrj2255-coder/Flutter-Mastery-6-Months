@@ -34,3 +34,11 @@ Record practices Claude should follow when it writes or reviews Flutter code for
 - May change alone: this file, `progress/*`, `lessons/*`, `interview-bank.md`, `qa-notes.md`, new files in `.claude/commands/`, edits to `.claude/agents/`.
 - Must tell the student after: any edit to `CLAUDE.md` rules.
 - Must ask first: changes to `.claude/settings.json` hooks or permissions, deleting files, anything that leaves this folder.
+
+- 2026-11-22 (from /qa): Student guessed "hot reload is fast, so AOT". When one word (like "fast") has two meanings, split the meanings before explaining. Do not stack three analogies; give one and check. Student says "I didn't understand" openly: always follow with a different analogy and smaller step.
+
+- 2026-11-22 (from /qa): Student reads wording literally ("can be unknown" understood as "must be"). Say "is allowed to be" vs "must be" explicitly, and keep examples consistent with the claim.
+
+- 2026-11-23 (from /qa): Student repeatedly asks "real app scenario?" (var usage, `!`, `late`). For every concept in a lesson, include one concrete mobile-app use case, shown before the rule where possible.
+
+- 2026-11-23 (from /qa): Student needed a second `late` example because the first used untaught Flutter classes (TextEditingController, initState). Early-week examples must run in plain Dart with only taught concepts; mention Flutter use as a one-line preview only.

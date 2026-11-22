@@ -24,5 +24,69 @@ Claude updates this after every session. Purpose: understand how the student lea
 ## Pattern-recognition notes
 Record concrete observations, for example: "D3: forgot `?` on nullable type twice; same mistake as D1 ex 2." Date each one.
 
+- 2026-11-22 (W1 D1, chunks 1-3): Student answered check questions on `final`/`const` and `int c = null` correctly first time, no hints. Said "the teaching was simple and straight to point" and had no doubts. Evidence that short chunks, one idea, tiny code and an analogy work. Skipped the chunk 1 check question and said "understood" instead.
+
+- 2026-11-22 (W1D1 ex1-2): Check questions were easy, but first code submission did not compile. Confused `??` with ternary `? :`; skipped the print step of ex1; did not run the code before submitting; left an unused `final grade`. Pattern: understands concepts when read, slips when writing syntax. Hints used: 0 so far (review only).
+
+- 2026-11-23 (W1D1 ex1-2, review round 4): Fixed one point per round and ignored the rest of the feedback (spacing, extra line, `Nickname: ` label). `??` fallback needed an example with a different variable before it clicked (round 4). Pattern: needs a worked analogy example, not just a hint; does not re-read the expected output exactly.
+
+- 2026-11-23 (W1D1 interview questions): 2 correct, 2 partial. Explains ideas well in own words but vocabulary is loose (`var` "explicit", `??` "another null value") and he tends to explain `!` wrongly. Needs the risk/consequence stated (crash at run time) in answers. Strength: gives real-life examples (profile name while offline).
+
 ## Teaching adjustments made
 - 2026-11-22: Student corrected me. I sent exercises before explaining the lesson. Rule from now: teach each concept live in chat first, in small chunks, and let the student ask questions. Exercises and quiz start only after the student says they understood the concepts. Never assume the student read the lesson file.
+
+- 2026-11-22 (Q&A, W1 D1 C1): Student wrote `string` (lowercase) in the example, likely a habit from another language. Asked whether String can hold digits/symbols: unsure what quotes mean vs types. Watch for String vs int confusion and type-name capitalisation.
+
+- 2026-11-22 (Q&A, W1 D1 C1): Second doubt on type naming (String vs int/double/bool). Calls types "literals": mixes up type vs literal vocabulary. Teaching session should define "type" vs "literal" explicitly.
+
+- 2026-11-22 (Q&A, W1 D1 C1): Student wrote own program unprompted (good initiative). Mistake: put a String result into a bool and mixed `??` with ternary `? :` (borrowed syntax not yet taught). Cause: reaching for a "pick a word by condition" feature before learning operators; bool vs String roles unclear. Teaching session: stress bool = only true/false; introduce ternary on Day 2.
+
+- 2026-11-22 (Q&A, W1 D1 C1): Correctly restated bool = only true/false. Asks for categories/structure of types: learns well from a grouped overview. Use grouping tables in teaching.
+
+- 2026-11-22 (Q&A, W1 D1 C1): Said `"77.6"` is a double (wrong). Earlier correctly said `"123"` is String, so the "quotes make it a String" rule does not yet transfer to decimals. Re-explained with a label/box analogy and a code check. Watch: does quotes-rule hold for other values? Include a "spot the type" drill in the teaching session.
+
+- 2026-11-22 (Q&A, W1 D1 C1): Compares Dart to Python to understand `var` (thinks `var` may change type like Python). Python-to-Dart comparisons help; use them in teaching. Wrong model: var = dynamic typing.
+
+- 2026-11-22 (Q&A, W1 D1 C1): Asks about terminology and the big picture (is `var` a type? what kind of language is Dart?). Wants correct names for concepts: give the official term (keyword, type inference, statically typed) each time.
+
+- 2026-11-22 (Q&A, W1 D1 C1): Said "var describes what type the variable can hold" (slightly off: Dart infers it). Type inference was a new term. Asked compiled vs interpreted: uses Python as reference. Book-translator analogy used.
+
+- 2026-11-22 (Q&A, W1 D1 C1): Builds correct mental models by guessing and checking ("does it mean X?"). Guess on hot reload = interpreted was near-right; corrected to JIT. Restaurant analogy used.
+
+- 2026-11-22 (Q&A, W1 D1 C1): Did not understand JIT vs AOT after the restaurant analogy. Wrong model: "hot reload is fast, so it must be AOT". Root cause: "fast" has two meanings (fast for developer vs fast for user). Re-explained with poster/whiteboard analogy and a two-column table. Honest "I didn't understand" is good: keep inviting it. Rule: when a concept has two meanings of one word, separate them first.
+
+- 2026-11-22 (Q&A, W1 D1 C1): After understanding, student asked on their own how to answer JIT/AOT "professionally" in an interview. Strong interview-minded goal: after each concept, give a short model interview answer (what, why, where, how, trade-off).
+
+- 2026-11-22 (Q&A, W1 D1 C1): Answered JIT/AOT interview question in own words: core idea correct (VM, hot reload, AOT = compile before run). Missed: trade-off, where used (debug vs release), iOS requires AOT, state is kept on hot reload. Pattern: gives mechanism but skips trade-offs and "where used". Coach: always end interview answers with a trade-off line. Status: QA-2 = partial.
+
+- 2026-11-22 (Q&A, W1 D1 C1): Connects concepts to real commands (`flutter build apk --release`). Called a terminal command a "function": check command vs function vocabulary later (functions are Week 1).
+
+- 2026-11-22 (Q&A, W1 D1): Understood "change value, same type" correctly on their own and asked only to confirm. Teaching is now at or near `final` vs `const`.
+
+- 2026-11-22 (Q&A, W1 D1, final): Confused "final cannot change" with "the function result cannot change". Root cause: mixing the variable (assigned once) with the function (returns new value each call). Photo-of-a-clock analogy used. Good probing question that tests the rule with a real example. Teaching session: show `final` with DateTime.now() as the standard final-vs-const example.
+
+- 2026-11-22 (Q&A, W1 D1): Self-summary of var/final/const: var and final correct. const described only as "constant values like pi" and missed compile-time vs run-time (the main difference from final). Pattern: states what a thing is by example but skips the distinguishing rule. Table + menu-price/receipt analogy used. Status: QA-3 pending recheck.
+
+- 2026-11-22 (Q&A, W1 D1): Spotted an apparent contradiction (known value in `final` vs "can be unknown"). Careful reader who checks explanations against examples. Root cause: "can be" wording read as "must be". Teaching rule: say "allowed to be" explicitly, use wide-door/narrow-door picture.
+
+- 2026-11-22 (Q&A, W1 D1): Testing every combination of var/final/const against run-time values: builds a full comparison matrix on their own. Table works well for this student.
+
+- 2026-11-22 (Q&A, W1 D1): Asks "where is this used in real code?" Wants practical context for each keyword. Add a "where you see it in real Flutter code" line to every concept in lessons. Pencil/pen analogy used.
+
+- 2026-11-22 (Q&A, W1 D1): Correctly predicted `String + int` fails before asking (good reasoning, applies the "type locked" rule). Their answer to "when use var" restated final/var mechanics rather than the practical rule: still check "var only when value really changes".
+
+- 2026-11-22 (Q&A, W1 D1, null safety): Understood `?.` from the lesson and asked to confirm with own wording. Empty-box analogy from the lesson fits this student; keep using it.
+
+- 2026-11-22 (Q&A, W1 D1, null safety): Asked for a real scenario for `!` and challenged why `?` exists if the value is sure. Good critical thinking; needs concrete use cases, not rules alone. Vending-machine analogy used. Root idea: type = what Dart can prove vs what you know.
+
+- 2026-11-22 (Q&A, W1 D1, `late`): Asks for runnable examples of lesson statements ("show me where this happens"). Concrete crash examples work best. Reserved-seat analogy used; linked `late` to `!` as "both are promises".
+
+- 2026-11-22 (Q&A, W1 D1): Asked meaning of explicit/implicit type (terminology gap, term appeared in lesson). Mapped it to earlier "type inference". Teaching session: define terms before first use; student asks when a new word appears.
+
+- 2026-11-22 (Q&A, W1 D1): Wrongly linked "implicit" with API values. Mixed up how a variable is declared with where its value comes from. Parcel/shelf-label analogy used. Pattern: connects new terms to real-world app scenarios, sometimes over-generalising. Recheck.
+
+- 2026-11-23 (Q&A, W1 D1, `late`): Asks for real mobile-app scenarios for each concept (third time). Strong pattern: abstract rule alone does not stick; a real app example does. Teaching rule: give one Flutter app scenario with every concept.
+
+- 2026-11-23 (Q&A, W1 D1, `late`): Applied `late` to own login-screen idea (two controllers) without help: good transfer. Unclear on lifetime (declared vs created vs used). Use a 3-moment timeline when teaching variable lifetime.
+
+- 2026-11-23 (Q&A, W1 D1, `late`): The Flutter-controller example was too far from what is taught; student asked for a better one. Prefer examples using only already-taught Dart (no classes/Flutter) for early concepts. School ID card analogy used.
