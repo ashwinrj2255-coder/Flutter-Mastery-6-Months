@@ -1,0 +1,34 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '\"\\n### \" + (now | strftime(\"%Y-%m-%d %H:%M\")) + \"\\n\" + .prompt' >> \"$CLAUDE_PROJECT_DIR/progress/prompt-log.md\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '\"| \" + (now | strftime(\"%Y-%m-%d %H:%M\")) + \" | \" + .session_id[0:8] + \" | \" + .source + \" |\"' >> \"$CLAUDE_PROJECT_DIR/progress/sessions.md\"; echo 'SESSION REGISTRY (progress/sessions.md), last 5 starts in this folder:'; tail -5 \"$CLAUDE_PROJECT_DIR/progress/sessions.md\"; echo 'If another session started within the last few hours, this may be the Q&A session. Follow the role rules in MEMORY.md and CLAUDE.md. Student command /where means: read MEMORY.md, learner-profile.md, qa-notes.md, latest lesson, and list what the student told us and where we stopped.'; echo 'Read progress/teacher-playbook.md now and follow it. Commands: /where (resume), /teach (teach next chunk), /reflect (self-improve).'"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && git add -A && (git diff --cached --quiet || git commit -q -m \"auto: session end $(date '+%Y-%m-%d %H:%M')\")"
+          }
+        ]
+      }
+    ]
+  }
+}
