@@ -4,6 +4,26 @@ Questions the student asks in Q&A sessions, with short answers, grouped by topic
 
 ## Dart basics
 
+### 2026-11-24 | Month 1, Week 1, Day 2, Exercise 3 (printing on one line)
+**Q:** How do I print the results in one straight line, left to right, instead of one under the other?
+**A:** `print` always ends with a new line, like pressing Enter, so each call starts a new line. To get one line, build one String and print it once: start with `var line = "$count";`, then after each step add `line += " $count";` (`+=` on a String glues text onto the end), and finally call `print(line);`. Note: Exercise 3 only asks for the final value plus a comment explaining how you got it.
+
+### 2026-11-24 | Month 1, Week 1, Day 2, Exercise 1 (cart total with discount)
+**Q:** What is the formula to find the price after discount when quantity, price and discount are given?
+**A:** Step 1: total = price x quantity. Step 2: discount amount = total x discount (0.1 means 10%). Step 3: final = total - discount amount. Short form: final = total x (1 - discount). Example: total 200, discount 0.1, so 20 off and the final price is 180. Apply the discount to the total, not to one item's price. Student wrote the Dart line themselves.
+
+### 2026-11-24 | Month 1, Week 1, Day 2, Chunk 5 (`as`, why use it)
+**Q:** Why would anyone use `as`? In `dynamic x = "hello"; x as String` we can see it is a String, and `x as int` will obviously crash.
+**A:** The lesson example is a toy, so the value is visible. In real apps the value comes from outside (a server, storage, user input) and arrives as `dynamic`, so neither you nor Dart can see it in the code. `as` is your promise to Dart: "I know this is an int" (like `!` for null). If the promise is wrong, it crashes at run time. The `x as int` line is there to show that crash, not as something to write. Safer: check with `is` first.
+
+### 2026-11-24 | Month 1, Week 1, Day 2, Chunk 5 (`is`, `is!`, `as`)
+**Q:** Are `is`, `is!` and `as` called keywords or operators?
+**A:** Both, because the two names answer different questions. "Keyword" says what they are: words Dart reserves for itself, which you cannot use as variable names. "Operator" says what job they do: they work on a value and give a result, like `+`. In an interview, use the job name: `is` and `is!` are type test operators (they give `true` or `false`), and `as` is the type cast operator (it treats a value as a given type).
+
+### 2026-11-23 | Month 1, Week 1, Day 2, Chunk 1 (arithmetic, `~/`)
+**Q:** `10 ~/ 4` is 2.5. How does Dart pick 2 and not 3, when both are the same distance from .5?
+**A:** `~/` does not round. It cuts off (truncates) everything after the decimal point, so 2.5, 2.75 and 2.99 all become 2. Like buying 4-rupee chocolates with 10 rupees: you get 2 whole ones and the shop never gives a third. `3 ~/ 4` is 0. The leftover is what `%` gives (`10 % 4` is 2).
+
 ### 2026-11-23 | Month 1, Week 1, Day 1 (`late`, second example)
 **Q:** Can you give a better `late` example with another scenario?
 **A:** Shopping app greeting after login: `late String userName;` is set in `onLoginSuccess(name)` and read in `showGreeting()`. Order matters: login first prints `Hello Ashwin`; reading before login throws `LateInitializationError`. Plain Dart, no Flutter classes needed. Benefit over `String?`: no `?` or `!` needed after the value is set.

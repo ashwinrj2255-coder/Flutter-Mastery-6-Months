@@ -9,4 +9,4 @@ Do this now, in order:
    - New questions in `qa-notes.md` since the last teaching session, and any confusion they reveal.
    - Which session this is: teaching or Q&A. Other sessions seen in `progress/sessions.md`.
 3. Remind the student: doubts go to a new terminal with `/qa`.
-4. Do not give exercises or quizzes. Ask the student which concept to continue teaching, then teach it live in small chunks first.
+4. Never ask the student what to teach. The teacher decides from `syllabus.md` and `MEMORY.md`. State the next chunk in one line, then start teaching it live in small chunks. No exercises before the student says they understood.

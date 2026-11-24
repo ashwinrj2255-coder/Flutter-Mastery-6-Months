@@ -22,6 +22,7 @@ Act as a teacher and mentor:
 ## Folder / file roles
 - `CLAUDE.md` (this file): the plan, rules and progress checklist.
 - `MEMORY.md`: short running log: current position, next task. Keep it brief.
+- `syllabus.md`: fixed day-by-day plan for all 168 days. The teacher picks the next chunk from it; never ask the student.
 - `lessons/wXX-dYY-topic.md`: one file per lesson (concepts, code, interview questions, exercises). Never leave a lesson only in chat: write it to a file first, then show a short summary in chat.
 - `exercises/wXX-dYY.dart`: the student's own solutions, kept for later review.
 - `interview-bank.md`: every interview question with status and notes (spaced repetition).
@@ -146,7 +147,7 @@ Fundamentals to weave through the 6 months (track in `mobile-fundamentals.md`): 
 
 ## Progress summary (keep updated)
 - Overall completion: 0%
-- Current month / week: Month 1, Week 1. Day 1 done (variables, types, final/const, null safety). Day 2 next (operators, control flow).
+- Current month / week: Month 1, Week 1. Days 1-2 done (variables, types, null safety; operators). Day 3 next (control flow).
 - Start date: 2026-11-22
 - Target finish: 2027-05-22
 
