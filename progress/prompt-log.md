@@ -1059,3 +1059,28 @@ it returns null as print?
 
 ### 2026-11-24 07:09
 understood
+
+### 2026-11-24 10:29
+/where
+
+### 2026-11-24 11:15
+1.guest 2 real name
+
+### 2026-11-24 11:18
+in var x can only be of same type int and in dynamic the x can be of any type as it like string int double etc
+if x = hello in var it would be error ,compile time error ig but in dynamic the 5 will be replaced and hello will be the value of x
+
+### 2026-11-24 11:21
+is checks the type and as is used for type inference in first case true second case crash
+
+### 2026-11-24 11:22
+1 returns the result as double 2 returns the result as int whole number
+
+### 2026-11-24 11:28
+the answer is adult cause the if condition itself is true and so else or else if need not be checked and so it prints the value adult of that of if statement since it beacme true
+
+### 2026-11-24 11:41
+it will print Unknown status since theres no case matching cancelled
+
+### 2026-11-24 11:49
+4 times 0 1 2 3
