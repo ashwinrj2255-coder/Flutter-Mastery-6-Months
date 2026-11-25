@@ -1264,3 +1264,18 @@ what is the plan for day 200
 
 ### 2026-11-25 11:09
 what is the plan for day 168
+
+### 2026-11-25 11:15
+/where
+
+### 2026-11-25 11:31
+1 a scenario where action must be done before checking,login button press ig
+2 lines below it may or may not run,if theres a condition after the continue then either it will run or nothing
+3 compile time ig
+4 runtime ig
+
+### 2026-11-25 12:24
+B 1 A B2B3?
+
+### 2026-11-25 16:10
+Your claude.ai usage limit has reset. Continue the task you were working on when the limit was reached; do not repeat work that is already complete.
