@@ -122,6 +122,11 @@ Questions the student asks in Q&A sessions, with short answers, grouped by topic
 **Q:** Can a String variable hold numbers and other symbols, like `String a = "1?>} @"`?
 **A:** Yes. A String is text, and text can hold any characters: letters, digits, spaces, symbols. Quotes tell Dart "this is text". Note: the type is `String` with a capital S (`string` is an error). `"123"` is text, `123` is an int.
 
+### 2026-11-25 | Month 1, Week 1, Day 3, Chunk 6 (Dart 3 switch expression)
+**Q:** Why must a switch cover every possible value? Is that why a default is given?
+**A:** Yes, the student's link is right. A switch expression must always produce a value, so Dart makes sure no input can be left without a matching case. `_` (default) is the catch-all that covers "everything else". The default is the tool, "cover every value" is the rule. A `bool` has only two values, so `true` and `false` cases already cover it. An `int` has endless values, so it needs `_`.
+**Follow-up check:** student correctly said a bool switch with only `true` does not compile, because `false` has no result. Rule (cover every value) understood; `_` is one way to do it.
+
 ## Flutter widgets and UI
 
 ## State management
@@ -131,3 +136,4 @@ Questions the student asks in Q&A sessions, with short answers, grouped by topic
 ## Interviews and machine tests
 
 ## Tools and setup
+

@@ -38,7 +38,7 @@
   3. Comparison `== != > < >= <=` and logical `&& || !`
   4. Ternary `condition ? a : b` (and how it differs from `??`)
   5. Type test `is`, `is!` and cast `as`
-- [ ] **Day 3. Control flow.** App: order status, retry login, menu screens.
+- [x] **Day 3. Control flow.** (DONE 2026-11-25, student said understood) App: order status, retry login, menu screens.
   1. `if` / `else if` / `else`
   2. `switch`: classic statement and Dart 3 switch expression
   3. `for` and `for-in` loops

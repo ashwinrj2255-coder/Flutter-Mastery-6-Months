@@ -147,7 +147,7 @@ Fundamentals to weave through the 6 months (track in `mobile-fundamentals.md`): 
 
 ## Progress summary (keep updated)
 - Overall completion: 0%
-- Current month / week: Month 1, Week 1. Days 1-2 done (variables, types, null safety; operators). Day 3 next (control flow).
+- Current month / week: Month 1, Week 1. Days 1-2 done (variables, types, null safety; operators). Days 1-3 done (variables, types, null safety; operators; control flow). Day 4 next (functions).
 - Start date: 2026-11-22
 - Target finish: 2027-05-22
 
