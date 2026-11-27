@@ -4,6 +4,20 @@ Questions the student asks in Q&A sessions, with short answers, grouped by topic
 
 ## Dart basics
 
+### 2026-11-26 | Month 1, Week 1, Day 4, Chunk 3 (named parameters `{ }`, `required`)
+**Q:** I understood until "you cannot know until you open the function"; after that it got confusing.
+**A:** Positional parameters work like seats in a row: the value goes to seat 1, 2, 3 by order, so you must remember the order. Named parameters in `{ }` are like a form with labels: the caller writes `name: 'Ash'`, so the call explains itself and the order is free. `required` = must be given; `int age = 18` = default used when skipped. Example: `makeUser(name: 'Ash')` gives `Ash, 18`. Check question given: what does `makeUser(age: 25);` do and why (expected: compile error, name is required).
+**Follow-up (2026-11-26):** Asked if `{ }` means order inside `( )` no longer matters. Answer: yes for named values, because each value carries its label. Order matters only for positional values.
+**Follow-up (2026-11-26):** Asked if a named parameter with a fallback is null. Answer: no. A default (`int age = 18`) is the value used when skipped. A nullable one without default (`String? nickname`) becomes `null` when skipped.
+**Follow-up (2026-11-26, parked for later):** Asked what `get` means in `String get title => 'Cart';`. Short answer: a getter, read like a variable, computed by code each read. Full teaching: Week 2 (classes). Status: parked for later.
+
+### 2026-11-26 | Month 1, Week 1, Day 4 (anonymous functions, callbacks; chunk not confirmed in MEMORY.md)
+**Q:** I understood storing a function in a variable and calling it, but not the anonymous function.
+**A:** A named function has a name when created. An anonymous function has no name; it is written where needed. `var double2 = (int n) => n * 2;` stores an anonymous function in `double2`, so the variable name is its only name. `runTwice(() => print('Hi'))` passes a function as input; `runTwice` calls it twice. Check question given: what is the name of the function in `runTwice(() => print('Hi'));`?
+**Follow-up (2026-11-26):** Asked if `runTwice` is the function name. Answer: yes, `runTwice` is the named function being called. The `() => print('Hi')` passed in is the anonymous one, which has no name.
+**Follow-up (2026-11-26):** Asked what `void Function() job` means, and thought a named function sits inside another. Answer: `job` is only a parameter name (a box). `void Function()` is its type: a box that holds a function taking no input and returning nothing. No named function is inside `runTwice`; the anonymous function is put into the box when called. Student had not seen `void Function()` before; it was not taught in chat.
+**Follow-up (2026-11-26):** Asked what "label" means in "named parameters". Answer: the name before the colon in a call (`name:` in `name: 'Ash'`), like a sticker on a box telling which parameter the value belongs to.
+
 ### 2026-11-24 | Month 1, Week 1, Day 2, Exercise 3 (printing on one line)
 **Q:** How do I print the results in one straight line, left to right, instead of one under the other?
 **A:** `print` always ends with a new line, like pressing Enter, so each call starts a new line. To get one line, build one String and print it once: start with `var line = "$count";`, then after each step add `line += " $count";` (`+=` on a String glues text onto the end), and finally call `print(line);`. Note: Exercise 3 only asks for the final value plus a comment explaining how you got it.

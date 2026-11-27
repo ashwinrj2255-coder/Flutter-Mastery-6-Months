@@ -1279,3 +1279,279 @@ B 1 A B2B3?
 
 ### 2026-11-25 16:10
 Your claude.ai usage limit has reset. Continue the task you were working on when the limit was reached; do not repeat work that is already complete.
+
+### 2026-11-26 02:30
+/where
+
+### 2026-11-26 02:33
+go 1 go 2 stop
+
+### 2026-11-26 02:39
+1 void , some initialization type error or something ig cause i think a type of void canot be int
+2 maybe double2 number at the endof function name?
+
+### 2026-11-26 02:40
+ohh yea got it
+
+### 2026-11-26 03:39
+1 Hello Dr Ashwin , Hello Mr Ashwin
+2 theres no either default value or null assigned to String title
+
+### 2026-11-26 03:42
+/qa
+
+### 2026-11-26 03:43
+i didnt understand this can you explain correctly,i understanded till you saif you cannot know until you opened yourslef after that became full confusing
+
+
+
+<pasted_content id="3fdf">
+Problem with positional: makeUser('Ash', 20, true, false). What is true? What is false? You cannot tell without opening the function.
+
+Named parameters go in { }. The caller writes the name, so the call explains itself, and order does not matter.
+
+String makeUser({required String name, int age = 18, bool isAdmin = false}) {
+  return '$name, $age, admin: $isAdmin';
+}
+
+makeUser(name: 'Ash');                    // Ash, 18, admin: false
+makeUser(age: 25, name: 'Ash');           // order free
+makeUser(name: 'Ash', isAdmin: true);     // Ash, 18, admin: true
+makeUser(age: 25);                        // compile error: name is required
+</pasted_content id="3fdf">
+
+
+### 2026-11-26 05:57
+oh so do you mean if we use this {} then we dont have to follow the order written inside the ()?
+
+### 2026-11-26 06:00
+1 Ash 30 admin: false
+2 no return statement?
+
+### 2026-11-26 06:27
+is the parametered one either have a fallback vaue of a null ? is it right?
+
+### 2026-11-26 06:28
+String hi({required String name}) => 'Hi $name';
+
+this fails since the string has no neither ? or any default value for the name
+
+### 2026-11-26 06:29
+hi() with no value inside fails
+
+### 2026-11-26 06:58
+
+
+<pasted_content id="3fdf">
+Rules:
+- Only one expression after =>. No ; inside the body, only the one at the end.
+- => cannot hold print lines or more steps. Use { } then.
+- Flutter uses this everywhere for small helpers, like String get title => 'Cart';.
+</pasted_content id="3fdf">
+
+
+in this whats the "get"?
+
+### 2026-11-26 07:04
+1 a is valid also can you say why b is not valid?i only see an extra {} otherwise i would have said that it would be valid too but you said here {} is also valid - => cannot hold print lines or more steps. Use { } then.
+
+2 String shout(String s) => s.toUpperCase();
+
+### 2026-11-26 07:09
+oh yea it takes an expression the whole point of => was to remove that to short version
+
+### 2026-11-26 07:40
+i understod the first funtion where a function is stored inside a variable and then the variable is called as a function but i didnt understand the anonymous function at all 
+
+<pasted_content id="3fdf">
+void main() {
+  var action = sayHi;   // no () : the function itself, not a call
+  action();             // prints Hi
+}
+
+sayHi = the function. sayHi() = call it now.
+
+Anonymous function = a function with no name, written inline. This is the callback style:
+
+var double2 = (int n) => n * 2;
+print(double2(4));     // 8
+
+void runTwice(void Function() job) {
+  job();
+  job();
+}
+</pasted_content id="3fdf">
+
+
+### 2026-11-26 07:44
+is it runTwice the function name?
+
+### 2026-11-26 07:46
+i understood that but what t f is this 
+
+<pasted_content id="3fdf">
+void runTwice(void Function() job) {
+  job();
+  job();
+}
+</pasted_content id="3fdf">
+
+
+theres no mention about job function anywhere before here also here a named function is inside another named function as a parameter?wth is hapening?
+
+### 2026-11-26 08:27
+1 print(action) may prints sayHi or error ig and action stores the function as a variable action
+
+2 just add one more job() inside the runtwice
+
+### 2026-11-26 08:28
+understood
+
+### 2026-11-26 08:52
+check 1 2 and 3 first
+
+### 2026-11-26 09:10
+check
+
+### 2026-11-26 09:28
+check 4
+
+### 2026-11-26 09:48
+check
+
+### 2026-11-26 09:51
+check 6
+
+### 2026-11-26 09:55
+what should i do then im not getting any ideo on how to do no 6 and 5
+
+### 2026-11-26 10:06
+look 6
+
+### 2026-11-26 10:19
+check 6
+
+### 2026-11-26 10:22
+check
+
+### 2026-11-26 10:27
+CHECK
+
+### 2026-11-26 10:51
+chekc
+
+### 2026-11-26 10:52
+can you do 6 for me
+
+### 2026-11-26 10:54
+check
+
+### 2026-11-26 10:55
+check
+
+### 2026-11-26 11:15
+check
+
+### 2026-11-26 11:18
+check
+
+### 2026-11-26 13:23
+please fix it fior me teacher im not getting it
+
+### 2026-11-26 13:25
+check
+
+### 2026-11-26 13:26
+check
+
+### 2026-11-26 13:27
+fix for me
+
+### 2026-11-26 13:28
+check
+
+### 2026-11-26 13:28
+
+
+<pasted_content id="0517">
+user@USERs-MacBook-Air Flutter-Mastery-6-Months % dart run exercises/w01-d04.dart
+Total: 118
+Hello Mr Ashwin
+Hello Dr Ashwin
+Final: 150.0
+HELLO
+tick
+tick
+tick
+Hello Ash
+Hello Dr Ash
+HELLO DR ASH
+Hello Ash
+Hello Ash
+</pasted_content id="0517">
+
+
+### 2026-11-26 13:32
+ok
+
+### 2026-11-26 13:33
+ok
+
+### 2026-11-26 13:36
+ok
+
+### 2026-11-26 13:40
+positional parameter always follows order but the named parameter can be passed in any order explicit labels , if required one is missing it gives error cause it will never run without the required parameter having value
+
+### 2026-11-26 13:46
+What is the difference between positional and named parameters in Dart? with single example for eacg
+
+### 2026-11-26 13:49
+whats meant label here?
+
+### 2026-11-26 13:50
+ok
+
+### 2026-11-26 14:08
+Elevatedbutton('login',height20) also i have not reached flutter learning still on dart so how will ik this
+
+### 2026-11-26 14:09
+next question bro
+
+### 2026-11-26 14:10
+how can i look at a code and identify if it will return compule or runtime error?
+
+### 2026-11-26 14:13
+voidfunction no value but x is int , compile time
+
+### 2026-11-26 14:14
+void greet() => "Hai"
+
+### 2026-11-26 14:15
+void main(){}
+
+### 2026-11-26 14:16
+void main(){
+runapp()}
+
+### 2026-11-26 14:17
+void sound(){}
+
+### 2026-11-26 14:17
+String bark() => "Bow Bow";
+
+void sound(){
+bark();
+};
+
+### 2026-11-26 14:18
+D4-Q1 still needs the one-line Dart example 
+
+<pasted_content id="0517">
+ String bark() => "Bow Bow";
+
+  void sound(){
+  bark();
+  };
+</pasted_content id="0517">
+
