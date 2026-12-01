@@ -157,3 +157,8 @@ Questions the student asks in Q&A sessions, with short answers, grouped by topic
 ### 2026-12-01 | Month 1, Week 1, Day 5, Chunk 1 (creating a List, index, length)
 **Q:** Can a List hold items like `[".", " ", "?", "787.9"]`?
 **A:** Yes. A `List<String>` holds any text in quotes: letters, spaces, symbols, digits. `"787.9"` is a String because of the quotes, not a number. Without quotes, `787.9` is a double and a `List<String>` rejects it at compile time. Same quotes rule as Day 1 (`"77.6"` is a String). Check asked: what `items[1]` is (a single space).
+
+### 2026-12-01 | Month 1, Week 1, Day 5, Chunk 1 (parked for later: Day 5 Chunk 4)
+**Q:** Are `where`, `map`, `fold` only for Strings?
+**A:** No. They are List methods (Iterable methods), so they work on a List of any type: ints, Strings, bools, your own classes. A List<String> is only one case. Taught properly in Day 5, Chunk 4 (`map`, `where`, `fold` basics, `toList()`). Parked for later.
+- Follow-up (2026-12-01, same doubt): student asked if `where`/`map`/`fold` are only for Lists. Answer: no, they belong to `Iterable`, so they also work on a `Set` (Day 6). For now, use them on Lists. Student asks "only X?" twice in a row: possible belief that each method is tied to one type.
