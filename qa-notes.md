@@ -151,3 +151,9 @@ Questions the student asks in Q&A sessions, with short answers, grouped by topic
 
 ## Tools and setup
 
+
+## Dart: collections (List)
+
+### 2026-12-01 | Month 1, Week 1, Day 5, Chunk 1 (creating a List, index, length)
+**Q:** Can a List hold items like `[".", " ", "?", "787.9"]`?
+**A:** Yes. A `List<String>` holds any text in quotes: letters, spaces, symbols, digits. `"787.9"` is a String because of the quotes, not a number. Without quotes, `787.9` is a double and a `List<String>` rejects it at compile time. Same quotes rule as Day 1 (`"77.6"` is a String). Check asked: what `items[1]` is (a single space).

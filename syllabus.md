@@ -44,7 +44,7 @@
   3. `for` and `for-in` loops
   4. `while` and `do-while` loops
   5. `break` and `continue`
-- [ ] **Day 4. Functions.** App: price calculator, greeting builder.
+- [x] **Day 4. Functions.** App: price calculator, greeting builder.
   1. Declaring a function, return type, `void`
   2. Positional and optional positional parameters `[ ]`, default values
   3. Named parameters `{ }`, `required`, defaults
