@@ -26,5 +26,10 @@ Status values: `new`, `correct`, `partial`, `wrong`, `mastered` (3 correct answe
 | D3-Q3 | w01-d03 | Switch statement vs switch expression in Dart 3? What does "exhaustive" mean? | partial | 2026-11-25 | Core right in 5 words ("does something / gives value, all case covered"). Too thin for an interview: no consequence (missing case = compile error), no `_`, no example. Recheck in 1 day: ask for full answer shape. 2026-11-25 warm-up (int switch without `_`): 'compile time ig': when right, the what (compile error, program does not run) missing |
 | D3-Q4 | w01-d03 | When do you use `for`, `for-in` and `while`? | partial | 2026-11-25 | Rules right (fixed count / lists / until condition). Skipped the asked real app case for each (two-part answer, one part given again). Model: `for` = 5 rows of stars or times table; `for-in` = sum cart prices; `while` = OTP countdown or retry until success. Recheck in 1 day |
 
+| D4-Q1 | w01-d04 | Positional vs named parameters? What does `required` do? | partial | 2026-12-01 | Positional right (order matters). Named wrong at first (examples had no `name:` and no `{ }`). `required` idea right, syntax wrong. Rewrite attempt: nested `{ [ ] }`, then fixed after review. Recheck in 1 day. |
+| D4-Q2 | w01-d04 | Why does `int x = voidFunc();` fail? | correct | 2026-12-01 | `void` returns nothing; compile error. Both parts given. |
+| D4-Q3 | w01-d04 | What is `=>`? When can't you use it? | partial | 2026-12-01 | Example right. Missed: one expression only; no multi-statement body. Recheck. |
+| D4-Q4 | w01-d04 | What is a callback? Flutter example? | partial | 2026-12-01 | Said "one function inside another". Missing: passed as a value, called later by the receiver. No Flutter example (`onPressed`). Check on who decides what/how many: mostly right. Recheck. |
+
 ## Spaced repetition rule
 Re-ask `wrong` and `partial` questions after 1 day, 3 days, 7 days, 21 days. Mix old questions into every new lesson's quiz.
