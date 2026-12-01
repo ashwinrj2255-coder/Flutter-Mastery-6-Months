@@ -4,3 +4,8 @@
 # https://dart.dev/tools/private-files
 # Created by `dart pub`
 .dart_tool/
+
+# personal logs
+progress/prompt-log.md
+progress/sessions.md
+.idea/
