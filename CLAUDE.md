@@ -19,6 +19,10 @@ Act as a teacher and mentor:
 - Push every project to GitHub (portfolio matters).
 - Keep an "interview notes" list of every question you got wrong.
 
+## Git rule (student's rule)
+- After each day's work, everything is committed and pushed to `origin` (github.com/ashwinrj2255-coder/Flutter-Mastery-6-Months). The `SessionEnd` hook in `.claude/settings.json` does this automatically (`git add -A`, commit, `git push origin HEAD`).
+- At the end of each day's session, Claude checks `git status` and `git log origin/main..HEAD`. If anything is unpushed, push it. Never commit files listed in `.gitignore` (personal logs).
+
 ## Folder / file roles
 - `CLAUDE.md` (this file): the plan, rules and progress checklist.
 - `MEMORY.md`: short running log: current position, next task. Keep it brief.
