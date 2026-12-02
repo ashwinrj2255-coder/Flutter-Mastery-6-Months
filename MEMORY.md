@@ -44,3 +44,4 @@ Read this at the start of every session. Update at the end. Keep in sync with th
 | Date | Topics covered | Result / notes |
 |------|----------------|----------------|
 | 2026-11-22 | Plan created, level assessed, Day 1 lesson written, NOT taught yet, tracking system built | Exercises pending |
+- 2026-12-02 (session 72eca963, /where): warm-up done. Q1 correct (break/continue fixed), Q2 correct, Q3 partial (no `RangeError` name), Q4 parts 1-2 correct, part 3 wrong (`where` only Strings?), re-check slip (List<int> instead of Iterable). Next: Day 6 Set and Map, Chunk 1 (Set), teach live in small chunks.
