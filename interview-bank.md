@@ -30,6 +30,11 @@ Status values: `new`, `correct`, `partial`, `wrong`, `mastered` (3 correct answe
 | D4-Q2 | w01-d04 | Why does `int x = voidFunc();` fail? | correct | 2026-12-01 | `void` returns nothing; compile error. Both parts given. |
 | D4-Q3 | w01-d04 | What is `=>`? When can't you use it? | partial | 2026-12-01 | Example right. Missed: one expression only; no multi-statement body. Recheck. |
 | D4-Q4 | w01-d04 | What is a callback? Flutter example? | partial | 2026-12-01 | Said "one function inside another". Missing: passed as a value, called later by the receiver. No Flutter example (`onPressed`). Check on who decides what/how many: mostly right. Recheck. |
+| D5-Q1 | w01-d05 | Difference between `where` and `map`? App case, what each returns? | correct | 2026-12-02 | Full shape: filter vs transform, length can shrink vs same, type same vs can change, app cases. Nits: said `where` can 'sort' (it filters); `map` callback gets one item at a time; both return lazy Iterable, need `.toList()`. |
+| D5-Q2 | w01-d05 | Why `.toList()` after `where`/`map`? What do you see without it? Original list? | partial | 2026-12-02 | Symptom right: `(...)` vs `[...]`. Missing: they return an Iterable (lazy), compile error assigning to `List<int>`, no index/add on Iterable; original list unchanged not answered. Recheck. |
+| D5-Q3 | w01-d05 | `fold` start 0 vs 10 over [1,2,3,4]: results, why, app case? | correct | 2026-12-02 | 10 and 20, start value reason, cart total. Nit: wording '0 is 10' ambiguous; add: empty list returns the start value. |
+| D5-Q4 | w01-d05 | `list[list.length]` on 3 items: error type, last index, app case? | partial | 2026-12-02 | Run time + `length - 1` right. Missing: name `RangeError`, why run time (size unknown until running), the actual bug case (`<=` loop, empty list `list[length-1]` = -1). App case described a need, not a bug. Recheck. |
+| D5-Q5 | w01-d05 | Do `where`/`map`/`fold` change the original list? Which types? | partial | 2026-12-02 | 'No' right, but reason was 'they are methods on a list' (add/remove are too). Real reason: they build a new result. Said 'any kind of strings' (3rd time the only-Strings idea): works on any type and on a Set. Recheck. |
 
 ## Spaced repetition rule
 Re-ask `wrong` and `partial` questions after 1 day, 3 days, 7 days, 21 days. Mix old questions into every new lesson's quiz.

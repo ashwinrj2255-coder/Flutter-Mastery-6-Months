@@ -50,7 +50,7 @@
   3. Named parameters `{ }`, `required`, defaults
   4. Arrow syntax `=>`
   5. Functions as values and anonymous functions (callbacks, like a button `onPressed`)
-- [ ] **Day 5. List.** App: list of products, todo items.
+- [x] **Day 5. List.** App: list of products, todo items.
   1. Creating a `List`, type `List<String>`, index, `length`
   2. `add`, `insert`, `remove`, `removeAt`, `contains`
   3. Looping a list (`for-in`, `forEach`)

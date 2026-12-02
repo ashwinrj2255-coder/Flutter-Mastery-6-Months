@@ -55,3 +55,5 @@ Record practices Claude should follow when it writes or reviews Flutter code for
 - 2026-11-25: the review-rounds note moved into the Rules table as rule 9.
 - Rule check 2026-11-25 for the 2026-11-23 note ("real app scenario before the rule"): applied in all Day 3 chunks (cart, retry, order status, HTTP codes); no "why would anyone use this?" doubt this session. Worked.
 - Rule check 2026-11-25 for the 2026-11-24 note ("name the category"): applied (loop statement, jump statements, switch expression); no category doubt this session. Worked.
+
+- 2026-12-02 (signal): MEMORY.md said "Day 5 Chunk 1, check pending" but prompt-log showed Chunks 1-3 answered and "next" for Chunk 4. The per-chunk MEMORY update was skipped last session, so /where and /qa had a stale position. Fix: update MEMORY.md "Current position" in the SAME turn that presents a chunk or records its check, before ending the reply. If MEMORY.md and prompt-log disagree, trust prompt-log.

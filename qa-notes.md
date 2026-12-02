@@ -162,3 +162,27 @@ Questions the student asks in Q&A sessions, with short answers, grouped by topic
 **Q:** Are `where`, `map`, `fold` only for Strings?
 **A:** No. They are List methods (Iterable methods), so they work on a List of any type: ints, Strings, bools, your own classes. A List<String> is only one case. Taught properly in Day 5, Chunk 4 (`map`, `where`, `fold` basics, `toList()`). Parked for later.
 - Follow-up (2026-12-01, same doubt): student asked if `where`/`map`/`fold` are only for Lists. Answer: no, they belong to `Iterable`, so they also work on a `Set` (Day 6). For now, use them on Lists. Student asks "only X?" twice in a row: possible belief that each method is tied to one type.
+
+### 2026-12-02 | Month 1, Week 1, Day 5, Chunk 4b (`where` vs `map`, result type)
+**Q:** Can the result of `where` also be another type? (Student quoted the `map` line "the result can even be another type".)
+**A:** No. `where` only filters: its function answers true/false per item, and the kept items are unchanged, so a `List<int>` stays `List<int>`. Only `map` changes each item into a new value, so the type can change (`List<int>` to `List<String>`). Analogy: `where` is a sieve, `map` is a converter. Check asked: result type of `where` on `List<String>` (List<String>) and `map((n) => n.length)` (List<int>).
+
+### 2026-12-02 | Month 1, Week 1, Day 5, Chunk 4b (`where` given a non-bool function)
+**Q:** What happens if `map` is replaced with `where` in `marks.map((m) => 'Mark $m').toList()`?
+**A:** Compile-time error: the function inside `where` must return `bool` (keep or drop), but it returns a `String`. The reverse (`map` with `m >= 40`) compiles but gives `[false, true, true]` (a `List<bool>`), no filtering. Rule: `where` function returns bool, `map` function returns any new value. Check asked: say both rules in own words.
+
+### 2026-12-02 | Month 1, Week 1, Day 5, Chunk 4 (`toList()`)
+**Q:** Can `where` and `map` not return answers without `.toList()`?
+**A:** They return an `Iterable`, not a List. `print` shows round brackets `(80, 42)`. You can loop over an Iterable with `for-in`, but `[0]` and `add` need a real List, so `.toList()` is needed for those. Check asked: is `.toList()` needed for `passed[0]` (yes, index works only on a List).
+
+### 2026-12-02 | Month 1, Week 1, Day 5, Chunk 4c (`fold`, the first argument)
+**Q:** In `prices.fold(0, (sum, p) => sum + p)`, what does the `0` represent? Student thought it was an index.
+**A:** It is the start value of the running total (`sum` before the first item), not an index. Analogy: a cash box that starts with 0 rupees. `fold(10, ...)` would give 510. Its type also sets the result type (0 gives int, '' gives String). Student's earlier habit: `0` means first position in `marks[0]` and `i = 0`. Check asked: result of `fold(10, ...)` on [100, 150, 250] (510).
+
+### 2026-12-02 | Month 1, Week 1, Day 5, Chunk 4c (`fold`, how the calculation runs)
+**Q:** Student did not understand how the `fold` calculation is done (after the "start value" answer).
+**A:** Re-explained as a `for-in` loop with a `sum` variable that starts at 0 and gets `sum = sum + p` each round (100, 250, 500). `fold` is the same loop in one line: first argument = start of the box, the callback after `=>` is the `sum = sum + p` line, and its result becomes the next round's `sum`. Check asked: same loop with start 10, values after each round (110, 260, 510).
+
+### 2026-12-02 | Month 1, Week 1, Day 5, Chunk 4 (what "Iterable" means)
+**Q:** What do you mean by "Iterable ()"? Student thought it was regular brackets.
+**A:** Iterable is a type name, like List, not a bracket. The round brackets are only how `print` shows an Iterable (`(80, 42)`); a List prints with square brackets. Analogy: List = shelf with numbered slots, Iterable = conveyor belt you can watch item by item but not index. `.toList()` moves items onto the shelf. Check asked: type of `(80, 42)` (Iterable) and what to add for square brackets (`.toList()`).
