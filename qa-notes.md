@@ -186,3 +186,9 @@ Questions the student asks in Q&A sessions, with short answers, grouped by topic
 ### 2026-12-02 | Month 1, Week 1, Day 5, Chunk 4 (what "Iterable" means)
 **Q:** What do you mean by "Iterable ()"? Student thought it was regular brackets.
 **A:** Iterable is a type name, like List, not a bracket. The round brackets are only how `print` shows an Iterable (`(80, 42)`); a List prints with square brackets. Analogy: List = shelf with numbered slots, Iterable = conveyor belt you can watch item by item but not index. `.toList()` moves items onto the shelf. Check asked: type of `(80, 42)` (Iterable) and what to add for square brackets (`.toList()`).
+
+## Dart: collections (Set)
+
+### 2026-12-03 | Month 1, Week 1, Day 6, Chunk 1 (`add` and `contains` on Set vs List)
+**Q:** The teacher said `add` and `contains` work the same way on a Set as on a List. But a List really adds a number that is already inside, while a Set silently drops it. Why was it said that?
+**A:** The student is right, and the wording was loose. The method names and the way you call them are the same (`x.add(5)`, `x.contains(5)`), but the rule behind them differs. A List keeps every item, duplicates included. A Set keeps each value only once, so adding a value it already holds changes nothing (`add` returns `false`, no error). `contains` gives the same true/false answer on both. Analogy: a List is a notebook where you can write the same name twice; a Set is a guest register that ignores a name already written.

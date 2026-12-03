@@ -57,3 +57,5 @@ Record practices Claude should follow when it writes or reviews Flutter code for
 - Rule check 2026-11-25 for the 2026-11-24 note ("name the category"): applied (loop statement, jump statements, switch expression); no category doubt this session. Worked.
 
 - 2026-12-02 (signal): MEMORY.md said "Day 5 Chunk 1, check pending" but prompt-log showed Chunks 1-3 answered and "next" for Chunk 4. The per-chunk MEMORY update was skipped last session, so /where and /qa had a stale position. Fix: update MEMORY.md "Current position" in the SAME turn that presents a chunk or records its check, before ending the reply. If MEMORY.md and prompt-log disagree, trust prompt-log.
+
+- 2026-12-03 (signal): Student: "i dont know i idnt studied set then how can i answer it". MEMORY said Chunk 1 was presented, but it was never taught properly, and I quizzed on a 6-line recap plus an untaught fact (`ids[0]`). Rule: before any check, every fact it needs must have been shown in this teaching chat. If the state is unsure ("presented, check pending"), re-teach the chunk in full with a List-vs-new-type contrast, then check. Never put an untaught fact in a check.

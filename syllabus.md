@@ -55,7 +55,7 @@
   2. `add`, `insert`, `remove`, `removeAt`, `contains`
   3. Looping a list (`for-in`, `forEach`)
   4. `map`, `where`, `fold` basics (`toList()`)
-- [ ] **Day 6. Set and Map.** App: unique tags, user profile, settings.
+- [x] **Day 6. Set and Map.** App: unique tags, user profile, settings.
   1. `Set`: unique values, `add`, `contains`
   2. `Map`: keys and values, add, update, remove
   3. Map lookup returns a nullable value (`map['key']` is `V?`), link back to `!` and `??`
