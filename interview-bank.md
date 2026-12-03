@@ -40,6 +40,8 @@ Status values: `new`, `correct`, `partial`, `wrong`, `mastered` (3 correct answe
 | D6-Q3 | w01-d06 | `keys` vs `values` vs `entries`; loop for both? | partial | 2026-12-03 | Loop with `entries` right. Wrote `x.values` (entry is `x.key`, `x.value`), `}` for `)`. Missing: Iterable result, app case. Recheck. |
 | D6-Q4 | w01-d06 | App case for Map and Set; which counts words? | correct | 2026-12-03 | Map for counting with right reason; profile and unique ids cases. Missing: why a Set cannot count (drops duplicates). |
 | D6-Q5 | w01-d06 | `e.key`/`e.value`; `fold` directly on a Map? | partial | 2026-12-03 | Compile error right. Missing: why (Map is not an Iterable) and the fix `m.values.fold`. Recheck. |
+| W1-Q4 | w01-d07 | `where` result: print, type, how to index? | partial | 2026-12-03 | Values, Iterable, `.toList` right. Missing `()` and round brackets `(20, 30, 40)`. |
+| W1-Q6 | w01-d07 | `entries` loop output; `e.key` vs `stock.keys`? | partial | 2026-12-03 | Output wrong: left out `->` from the string. `stock.keys` = ALL keys of the whole map, `e` = one pair. Recheck. |
 
 ## Spaced repetition rule
 Re-ask `wrong` and `partial` questions after 1 day, 3 days, 7 days, 21 days. Mix old questions into every new lesson's quiz.

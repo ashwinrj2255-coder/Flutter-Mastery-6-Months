@@ -32,6 +32,49 @@ Record concrete observations, for example: "D3: forgot `?` on nullable type twic
 
 - 2026-11-23 (W1D1 interview questions): 2 correct, 2 partial. Explains ideas well in own words but vocabulary is loose (`var` "explicit", `??` "another null value") and tends to explain `!` wrongly. Needs the risk/consequence stated (crash at run time) in answers. Strength: gives real-life examples (profile name while offline).
 
+## Week 1 analysis (2026-12-03, Days 1-7, profile-analyst weekly run)
+Evidence sources: prompt-log, error-journal, interview-bank, exercises w01-d01..d07.
+
+Repeated mistakes (counts from error-journal and prompt-log):
+- `!` outcome: 8-9 slips D1-D7. Always knows the meaning ("trust me"), guesses the outcome (compile error / returns null / "ig"). D7 warm-up: finally "crash" (2026-12-03 14:14). Still unproven without a prompt.
+- Exact output / required comments skipped: D1 (3), D2 (2), D3 (3), D5 prefix, D6 ex4 left a crash line live. Every day except D7 gets at least one review round for it. Checklist item "compare output letter by letter" is rarely done.
+- `continue`/`break` model ("round finishes after the jump"): 4 wrong answers 11-25 to 11-26, first correct 2026-12-01, correct again 12-02 and 12-03 warm-up. Fixed by trace + real run. Treat as closed, recheck at day 14.
+- `fold` param order/target: D5 ex6, D6 C4 (also called on a Map), D7 warm-up wrote `(p,sum) => p+sum` (order right, names misleading), D7 ex Job 2 correct. 3 slips then correct twice.
+- Function/brace placement: D3 ex6b (`do {}` without `while;`, `{ }` after loop), D4 ex6 (4 rounds: `=>` before block, `if` without braces, no `return`, `print` outside), D4 quiz scraps (`void main(){ runapp()}`, `bark();};`). D7 ex: function outside main, correct first try. Improving.
+- "Method tied to one type" belief: 4 times (2026-12-01 x2 where/map/fold "only Strings/Lists", 12-02 "any kind of strings" Q5, 12-02 `where` "yes" Strings). Not seen on D6-D7 (Map/Set work stuck). Recheck with a non-String Set.
+- Index vs item, loop instead of direct access: D5 ex1 (4 rounds), D6 ex3. Gone in D7 (`grades[name] ?? 0`).
+- Missing "what happens" half of an answer (consequence/error name): D1-D6 interviews, about 15 partials; 3 correct of ~22 questions on first ask.
+
+Hints and effort:
+- Review rounds per day: D1 6, D2 4, D3 ~10, D4 ~25 prompts ("check", "fix for me", "do 6 for me"), D5 ~9, D6 ~8 (ex1 first try), D7 ~8 for 4 small jobs. Day 4 is the peak: asked the teacher to write the solution 3 times; no repeat of that since.
+- Asks for the answer only when stuck on structure (D4 ex6), not on syntax.
+
+Time and pace:
+- Mostly early morning (05:00-10:00: 11-24, 11-25, 12-01, 12-02, 12-03) plus afternoons. Late sessions (13:00-15:30) are longer on small errors. Long single sessions shrink answers (D3 interview: sentences became fragments after ~5 hours, 11-25 04:19 to 10:38 and beyond).
+- Gaps: 11-26 to 12-01 (5 days, no prompts). Streak broken once; D5-D7 ran 3 days in a row after.
+- Answers `ig` / `idk` / "no idea" when unsure: honest, but 3 of 4 warm-up answers on 11-25 were guesses.
+
+Question styles the student asks:
+- "Real app scenario?" for each rule (var, `!`, late, as, do-while): abstract rule alone does not stick.
+- Vocabulary / category ("keyword or operator?", "what is label?", "what does `get` mean?", "Iterable ()").
+- Checks teacher claims against earlier lessons (final vs DateTime.now, List vs Set add) and finds real imprecision. Also "how many chunks are there?" and "what does day N cover?": wants a map of the road.
+- "How would you write this efficiently?" (D5): moves toward interview mindset.
+
+Strengths:
+- Concepts first try when chunk is small, one idea, tiny code. Operators, loops, switch syntax, Set/Map semantics, `RangeError` unprompted (D6).
+- Runs code, pastes real errors, corrects fast once shown (re-answers same day, unprompted).
+- Transfers: D7 Week-1 review ex had 4 jobs, all runnable by D7; fewer rounds; ex1 first try on D6.
+- Interview answers grew longer and structured on D5 (Q1, Q3 full shape).
+
+What worked (keep):
+- Small chunks + one check question (D1 "simple and straight to point").
+- Trace tables for loops (D3 C4 redo) and fold round tables; but only after a real run + analyzer warning for `continue`.
+- Skeleton with comment steps + exact edits (D3 ex6b, D6 ex6 Top loop): fixed in 1 round.
+- Concrete failing input ('Sam') beat prose hints (D3 ex5, D7 Job 3).
+- Show code shape first, then rule (named params, `fold` via plain for-in first).
+- Contrast pairs (bool vs int switch, `/` vs `~/`) and everyday analogy.
+What did not work: abstract wording ("you cannot know until you open the function"), batch of tiny review rounds (fatigue), hints without a failing example.
+
 ## Teaching adjustments made
 - 2026-11-23: Student was upset that `/where` asked them which concept to teach. They expect a fully prepared teacher with a fixed day-by-day syllabus. Fix: wrote `syllabus.md`, `/where` now states the next chunk and starts it.
 

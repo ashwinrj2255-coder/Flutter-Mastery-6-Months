@@ -60,7 +60,7 @@
   2. `Map`: keys and values, add, update, remove
   3. Map lookup returns a nullable value (`map['key']` is `V?`), link back to `!` and `??`
   4. Looping a map (`entries`, `keys`, `values`)
-- [ ] **Day 7. Week 1 review.**
+- [x] **Day 7. Week 1 review.**
   1. Warm-up: wrong answers from `interview-bank.md`
   2. Mini program combining all of Week 1 (plain Dart: a small shop or grade book in the console)
   3. Weekly quiz (`quiz-master`)
