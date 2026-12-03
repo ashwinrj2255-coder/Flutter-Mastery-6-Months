@@ -151,7 +151,7 @@ Fundamentals to weave through the 6 months (track in `mobile-fundamentals.md`): 
 
 ## Progress summary (keep updated)
 - Overall completion: 0%
-- Current month / week: Month 1, Week 1. Days 1-2 done (variables, types, null safety; operators). Days 1-3 done (variables, types, null safety; operators; control flow). Day 4 done (functions, student said understood 2026-12-01). Day 5 done (List, student said understood 2026-12-02; exercises and interview questions done). Day 6 done (Set and Map, student said understood 2026-12-03). Day 6 exercises pending.
+- Current month / week: Month 1, Week 1. Days 1-2 done (variables, types, null safety; operators). Days 1-3 done (variables, types, null safety; operators; control flow). Day 4 done (functions, student said understood 2026-12-01). Day 5 done (List, student said understood 2026-12-02; exercises and interview questions done). Day 6 done (Set and Map, student said understood 2026-12-03). Day 6 DONE 2026-12-03 (6 exercises pass, interview Q1-Q5 asked: 1 correct, 4 partial). Next: Day 7 (Week 1 review).
 - Start date: 2026-11-22
 - Target finish: 2027-05-22
 

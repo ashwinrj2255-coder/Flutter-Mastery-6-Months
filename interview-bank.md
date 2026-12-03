@@ -35,6 +35,11 @@ Status values: `new`, `correct`, `partial`, `wrong`, `mastered` (3 correct answe
 | D5-Q3 | w01-d05 | `fold` start 0 vs 10 over [1,2,3,4]: results, why, app case? | correct | 2026-12-02 | 10 and 20, start value reason, cart total. Nit: wording '0 is 10' ambiguous; add: empty list returns the start value. |
 | D5-Q4 | w01-d05 | `list[list.length]` on 3 items: error type, last index, app case? | partial | 2026-12-02 | Run time + `length - 1` right. Missing: name `RangeError`, why run time (size unknown until running), the actual bug case (`<=` loop, empty list `list[length-1]` = -1). App case described a need, not a bug. Recheck. |
 | D5-Q5 | w01-d05 | Do `where`/`map`/`fold` change the original list? Which types? | partial | 2026-12-02 | 'No' right, but reason was 'they are methods on a list' (add/remove are too). Real reason: they build a new result. Said 'any kind of strings' (3rd time the only-Strings idea): works on any type and on a Set. Recheck. |
+| D6-Q1 | w01-d06 | List vs Set? Real app case for a Set? | partial | 2026-12-03 | `[]` vs `{}` and duplicates right; app case (unique products) ok. Missing: empty `{}` is a Map, Set has no index (`ids[0]` compile error), duplicates dropped on add (not only when printing). Recheck. |
+| D6-Q2 | w01-d06 | What is a Map? What does a missing key return? What does `!` do? | partial | 2026-12-03 | Map and `null` right. Said `!` is a compile error: WRONG, it is a run-time crash `Null check operator used on a null value` (7th-8th time). Recheck. |
+| D6-Q3 | w01-d06 | `keys` vs `values` vs `entries`; loop for both? | partial | 2026-12-03 | Loop with `entries` right. Wrote `x.values` (entry is `x.key`, `x.value`), `}` for `)`. Missing: Iterable result, app case. Recheck. |
+| D6-Q4 | w01-d06 | App case for Map and Set; which counts words? | correct | 2026-12-03 | Map for counting with right reason; profile and unique ids cases. Missing: why a Set cannot count (drops duplicates). |
+| D6-Q5 | w01-d06 | `e.key`/`e.value`; `fold` directly on a Map? | partial | 2026-12-03 | Compile error right. Missing: why (Map is not an Iterable) and the fix `m.values.fold`. Recheck. |
 
 ## Spaced repetition rule
 Re-ask `wrong` and `partial` questions after 1 day, 3 days, 7 days, 21 days. Mix old questions into every new lesson's quiz.
