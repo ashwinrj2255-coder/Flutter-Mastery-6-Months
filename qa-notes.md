@@ -192,3 +192,21 @@ Questions the student asks in Q&A sessions, with short answers, grouped by topic
 ### 2026-12-03 | Month 1, Week 1, Day 6, Chunk 1 (`add` and `contains` on Set vs List)
 **Q:** The teacher said `add` and `contains` work the same way on a Set as on a List. But a List really adds a number that is already inside, while a Set silently drops it. Why was it said that?
 **A:** The student is right, and the wording was loose. The method names and the way you call them are the same (`x.add(5)`, `x.contains(5)`), but the rule behind them differs. A List keeps every item, duplicates included. A Set keeps each value only once, so adding a value it already holds changes nothing (`add` returns `false`, no error). `contains` gives the same true/false answer on both. Analogy: a List is a notebook where you can write the same name twice; a Set is a guest register that ignores a name already written.
+
+## Dart: OOP (classes and objects)
+
+### 2026-12-04 | Month 1, Week 2, Day 8, Chunk 2 (methods)
+**Q:** How many chunks are there in Day 8?
+**A:** Four, per `syllabus.md`: 1) class, fields, creating an object (done); 2) methods (now); 3) `this`; 4) getters and setters, private fields `_`. After all four: the student says understood, then exercises and interview questions. Constructors come next, on Day 9.
+
+### 2026-12-05 | Month 1, Week 2, Day 8, Chunk 3 (`this`)
+**Q:** In `rename(String name) { name = name; }`, what is wrong with `name = name`? It looks logically right, so why do we need `this`?
+**A:** It feels right because a person reads the left `name` as "the field" and the right `name` as "the parameter". Dart does not guess by meaning. When two things have the same name, Dart uses the nearest one, and inside the method that is the parameter. So both sides are the parameter: it copies itself into itself, and the field stays `''`. `this.name` means "the field of this object", so `this.name = name` copies the parameter into the field. Another fix is to give the parameter a different name (`newName`), and then `this` is not needed. Analogy: two people called Ravi. At home, "Ravi" means your brother. To mean the neighbour, you say "neighbour Ravi".
+
+### 2026-12-05 | Month 1, Week 2, Day 8, Chunk 4b (getter; setter is 4c)
+**Q:** Is using the Wallet's `_balance` from another file called a getter, and using it in the same file (main and class together) called a setter?
+**A:** No. The file decides only WHO may touch `_balance` directly: `_` makes it private to its file. Getter and setter are not about files. They are two special members you write inside the class: a getter (`int get balance => _balance;`) lets code READ the value, and a setter (`set balance(int v) => _balance = v;`, taught in 4c) lets code WRITE it. Both work the same in any file. In the same file, `w._balance` touches the field directly (no getter, no setter); `w.balance` calls the getter. Analogy: the locked room with the cash is `_balance`; the display window that shows the amount is the getter; the deposit counter that takes the money is the setter.
+
+### 2026-12-05 | Month 1, Week 2, Day 8, Chunk 4b (why `_` if a getter lets other files read it)
+**Q:** If a getter lets another file read the value, what is the use of `_`? Isn't private meant to keep the value inside the file?
+**A:** Private does not mean "secret". It means "nobody outside can touch the field directly, so the class decides what is allowed". With `_balance` plus only a getter, other files can READ the balance but cannot CHANGE it (`w.balance = -500` and `w._balance = -500` are both compile errors). Changes go only through the class's own methods, like `deposit`, which can refuse bad values. If the class does not want others to even read it, it simply writes no getter. Analogy: a bank display screen shows your balance, but you cannot reach through the glass and change the number.

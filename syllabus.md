@@ -67,7 +67,7 @@
   4. `profile-analyst` run and plan adjustment
 
 ## Week 2: Dart OOP
-- [ ] **Day 8. Classes and objects.** App: `User`, `Product` models.
+- [x] **Day 8. Classes and objects.** App: `User`, `Product` models.
   1. Class, fields, creating an object
   2. Methods
   3. `this`
