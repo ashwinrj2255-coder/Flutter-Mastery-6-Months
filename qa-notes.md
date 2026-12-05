@@ -215,3 +215,8 @@ Questions the student asks in Q&A sessions, with short answers, grouped by topic
 **Q:** In Exercise 3 I did not know what to do until told to use `this`. Without `this`, `name = name; city = city;` prints only ` from ` two times. I still do not grasp the concept of `this`.
 **A:** `this` = the object before the dot when the method is called. `e.update('Ann', 'Kochi')` means that inside `update`, `this` is `e`, so `this.name = name;` is exactly `e.name = 'Ann';`, the same line the student already writes in main. A plain `name` with no object in front means only the parameter, so `name = name` copies 'Ann' onto itself and the field stays `''`, which is why the print showed ` from ` twice. (First Q&A answer, the "two Ravis" analogy, did not land; this "object before the dot" version replaced it.)
 **Result:** Check answered correctly first try: "this means p, it sets p.city to Pune". The "object before the dot" explanation worked.
+
+### 2026-12-05 | Month 1, Week 2, Day 9, Chunk 2 (named parameters in constructors: does position matter?)
+**Q:** Do named parameters give importance to position?
+**A:** No. Named parameters (inside `{ }`) are matched by their label, not by their place, so `Product(title: 'Pen', price: 20.0)` and `Product(price: 20.0, title: 'Pen')` are the same. Positional parameters (Chunk 1b, `User(this.name, this.age);`) are matched by seat order, so `User(30, 'Asha')` is a compile error (30 lands in the `String name` seat). Analogy: bus seats (positional) vs a labelled form (named). Same rule as Day 4 functions, because a constructor is a special function.
+**Note:** Repeat doubt. The same question was asked on 2026-11-26 (Day 4, Chunk 3, functions). The student did not carry the Day 4 rule over to constructors on their own.
